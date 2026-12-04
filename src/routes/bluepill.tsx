@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   BroadcastIcon,
   ChatsCircleIcon,
+  CheckIcon,
   ClockCounterClockwiseIcon,
   DiscordLogoIcon,
   GiftIcon,
@@ -23,26 +24,18 @@ import { MobileCtaBar } from "@/components/site/mobile-cta";
 import { Faq } from "@/components/site/faq";
 import { btnLink, btnPrimary, btnSm, container } from "@/components/site/ui";
 import { JOURNAL_URL } from "@/lib/journal";
-import {
-  BLACK_FRIDAY_CODE,
-  BLACK_FRIDAY_PERCENT,
-  FIRST_MONTH_PRICE,
-  LIST_PRICE,
-  setPendingPromo,
-} from "@/lib/offer";
+import { BLUE_PILL_TOTAL_PAISE, formatRupees } from "@/lib/pricing";
 
-const TITLE = `The Blue Pill 2.0 | Black Friday: ${BLACK_FRIDAY_PERCENT}% off your first month | Blueprint`;
-const SHARE = `Black Friday: ${BLACK_FRIDAY_PERCENT}% off your first month of The Blue Pill 2.0. ${FIRST_MONTH_PRICE} for the first month, then ${LIST_PRICE}/month.`;
-const CLAIM = `Claim ${BLACK_FRIDAY_PERCENT}% off`;
+const PRICE = formatRupees(BLUE_PILL_TOTAL_PAISE);
+const TITLE = `The Blue Pill 2.0 | ${PRICE}/mo IFVG Community | Blueprint`;
+const DESCRIPTION = `The private community for IFVG traders. ${PRICE}/month for a free Trading Journal, Red Pill session recaps, a weekly Red Pill livestream, every recorded session and the members-only Discord.`;
+const SHARE = `${PRICE}/month. A free Trading Journal, Red Pill session recaps, a weekly Red Pill livestream and the members-only Discord.`;
 
 export const Route = createFileRoute("/bluepill")({
   head: () => ({
     meta: [
       { title: TITLE },
-      {
-        name: "description",
-        content: `${SHARE} A free Trading Journal, Red Pill session recaps, a weekly Red Pill livestream and the members-only Discord.`,
-      },
+      { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: SHARE },
       { property: "og:type", content: "website" },
@@ -57,9 +50,6 @@ export const Route = createFileRoute("/bluepill")({
   }),
   component: BluePill,
 });
-
-/** Remember the offer through sign-in; the subscribe page applies it. */
-const claim = () => setPendingPromo(BLACK_FRIDAY_CODE);
 
 const PHASES = [
   {
@@ -166,14 +156,18 @@ const KEPT = [
   },
 ];
 
+const INCLUDED = [
+  "Every recording, uncut",
+  "A free Trading Journal",
+  "Red Pill session recaps",
+  "A Red Pill livestream every week",
+  "Trade alerts and the Discord",
+];
+
 const FAQ = [
   {
-    q: `How do I get ${BLACK_FRIDAY_PERCENT}% off?`,
-    a: `Press "${CLAIM}" and create your account. Code ${BLACK_FRIDAY_CODE} is applied to your first payment at checkout. If it isn't, type it into the coupon field.`,
-  },
-  {
-    q: "What do I pay after the first month?",
-    a: `${LIST_PRICE} a month, billed monthly and securely through Razorpay. The ${BLACK_FRIDAY_PERCENT}% off covers the first month only.`,
+    q: "What does it cost?",
+    a: `${PRICE} a month, billed monthly and securely through Razorpay.`,
   },
   {
     q: "Can I cancel?",
@@ -195,8 +189,8 @@ function BluePill() {
     <SiteShell theme="dark">
       <SiteNav
         cta={
-          <Link to="/auth" onClick={claim} className={`${btnPrimary} ${btnSm}`}>
-            {CLAIM}
+          <Link to="/auth" className={`${btnPrimary} ${btnSm}`}>
+            Join<span className="hidden sm:inline">&nbsp;for {PRICE}/month</span>
           </Link>
         }
       />
@@ -210,8 +204,8 @@ function BluePill() {
       </main>
       <SiteFooter />
       <MobileCtaBar sentinel={heroEnd}>
-        <Link to="/auth" onClick={claim} className={`${btnPrimary} w-full`}>
-          {CLAIM} · {FIRST_MONTH_PRICE} first month
+        <Link to="/auth" className={`${btnPrimary} w-full`}>
+          Join for {PRICE}/month
         </Link>
       </MobileCtaBar>
     </SiteShell>
@@ -232,27 +226,20 @@ function Hero({ endRef }: { endRef: React.RefObject<HTMLDivElement | null> }) {
       >
         <div>
           <Rise i={0}>
-            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-hint font-medium text-foreground">
-              <span aria-hidden className="size-1.5 rounded-full bg-active" />
-              Black Friday offer
-            </p>
-          </Rise>
-          <Rise i={1}>
-            <h1 className="mt-6 font-display text-[clamp(2.5rem,5.4vw,4.3rem)] font-medium leading-[1.04] tracking-[-0.02em]">
-              <span className="text-foreground/50">The Blue Pill 2.0 is here.</span> Get your first
-              month at half price.
+            <h1 className="font-display text-[clamp(2.5rem,5.4vw,4.3rem)] font-medium leading-[1.04] tracking-[-0.02em]">
+              <span className="text-foreground/50">The Blue Pill 2.0 is here.</span> Premium
+              education doesn't mean premium price.
             </h1>
           </Rise>
-          <Rise i={2}>
+          <Rise i={1}>
             <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground">
               The IFVG trading community, now with a free Trading Journal, Red Pill session recaps
-              and a Red Pill livestream every week. Your first month is {FIRST_MONTH_PRICE}, then{" "}
-              {LIST_PRICE} a month.
+              and a Red Pill livestream every week. {PRICE} a month.
             </p>
           </Rise>
-          <Rise i={3} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link to="/auth" onClick={claim} className={btnPrimary}>
-              {CLAIM}
+          <Rise i={2} className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link to="/auth" className={btnPrimary}>
+              Get access for {PRICE}/month
               <ArrowRight className="size-4" weight="bold" />
             </Link>
             <a href="#whats-new" className={btnLink}>
@@ -262,7 +249,7 @@ function Hero({ endRef }: { endRef: React.RefObject<HTMLDivElement | null> }) {
         </div>
 
         <Rise i={3} className="w-full">
-          <OfferCard />
+          <PriceCard />
         </Rise>
       </div>
       <div ref={endRef} aria-hidden className="h-px" />
@@ -270,7 +257,7 @@ function Hero({ endRef }: { endRef: React.RefObject<HTMLDivElement | null> }) {
   );
 }
 
-function OfferCard() {
+function PriceCard() {
   return (
     <div
       className="relative mx-auto w-full max-w-[560px] overflow-hidden rounded-shell border border-active/25 p-7 sm:p-10 lg:max-w-none"
@@ -286,41 +273,23 @@ function OfferCard() {
       <p className="text-hint font-medium uppercase tracking-[0.12em] text-muted-foreground">
         The Blue Pill 2.0
       </p>
-      <p className="mt-12 font-display tabular text-[clamp(6.5rem,13vw,10.5rem)] font-medium leading-[0.86] tracking-[-0.04em]">
-        {BLACK_FRIDAY_PERCENT}
-        <span className="text-active">%</span>
-        <span className="ml-3 font-sans text-[0.22em] font-normal tracking-normal text-muted-foreground">
-          off
+      <p className="mt-12 font-display tabular text-[clamp(4.5rem,10vw,8rem)] font-medium leading-[0.9] tracking-[-0.04em]">
+        {PRICE}
+        <span className="ml-2 font-sans text-[0.2em] font-normal tracking-normal text-muted-foreground">
+          /month
         </span>
       </p>
-      <p className="mt-4 font-display text-2xl font-medium tracking-[-0.02em]">your first month.</p>
 
-      <dl className="mt-9 border-y border-border">
-        <div className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <dt className="text-body text-muted-foreground">First month</dt>
-          <dd className="sm:text-right">
-            <s className="mr-3 text-body text-muted-foreground">
-              <span className="sr-only">Was </span>
-              {LIST_PRICE}
-            </s>
-            <span className="font-display tabular text-3xl font-medium tracking-[-0.02em]">
-              {FIRST_MONTH_PRICE}
-            </span>
-          </dd>
-        </div>
-        <div className="flex flex-col gap-1 border-t border-border py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-          <dt className="text-body text-muted-foreground">Then</dt>
-          <dd className="sm:text-right">
-            <span className="font-display tabular text-xl font-medium tracking-[-0.02em]">
-              {LIST_PRICE}
-            </span>
-            <span className="ml-1.5 text-hint text-muted-foreground">/month</span>
-          </dd>
-        </div>
-      </dl>
+      <ul className="mt-9 divide-y divide-border border-y border-border">
+        {INCLUDED.map((t) => (
+          <li key={t} className="flex items-center gap-3 py-3.5 text-body">
+            <CheckIcon className="size-4 shrink-0 text-active" weight="bold" />
+            {t}
+          </li>
+        ))}
+      </ul>
       <p className="mt-5 text-hint text-muted-foreground">
-        Code <span className="font-mono text-foreground">{BLACK_FRIDAY_CODE}</span> is applied at
-        checkout.
+        Billed monthly and securely through Razorpay. Cancel anytime.
       </p>
     </div>
   );
@@ -552,7 +521,7 @@ function Questions() {
       <div className={container}>
         <Reveal>
           <h2 className="max-w-3xl font-display text-[clamp(2rem,4.5vw,3.4rem)] font-medium leading-[1.1] tracking-[-0.02em]">
-            Questions about the offer.
+            Questions about the Blue Pill.
           </h2>
         </Reveal>
         <div className="mt-12">
@@ -567,7 +536,7 @@ function Questions() {
 
 function Close() {
   return (
-    <section id="claim" className="scroll-mt-16 border-t border-border py-24 md:py-32">
+    <section id="pricing" className="scroll-mt-16 border-t border-border py-24 md:py-32">
       <div className={container}>
         <Reveal>
           <div
@@ -577,28 +546,28 @@ function Close() {
                 "radial-gradient(800px 420px at 100% 0%, hsl(214 90% 66% / 0.16), transparent 65%), linear-gradient(180deg, var(--blue-10), var(--surface))",
             }}
           >
-            <PillCapsule
-              tone="blue"
+            <div
+              aria-hidden
               className="absolute right-8 top-10 hidden w-40 rotate-[20deg] md:block"
-            />
+            >
+              <PillCapsule tone="blue" className="relative w-full" />
+            </div>
             <div className="relative max-w-2xl">
               <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-medium leading-[1.04] tracking-[-0.02em]">
-                Take the Blue Pill, Neo. Your first month is half price.
+                Take the Blue Pill, Neo. The gates are open.
               </h2>
               <p className="mt-8 font-display tabular text-6xl font-medium leading-none tracking-[-0.02em]">
-                {FIRST_MONTH_PRICE}
-                <s className="ml-4 align-middle font-sans text-2xl font-normal tracking-normal text-muted-foreground">
-                  <span className="sr-only">Was </span>
-                  {LIST_PRICE}
-                </s>
+                {PRICE}
+                <span className="ml-2 font-sans text-base font-normal tracking-normal text-muted-foreground">
+                  /month
+                </span>
               </p>
               <p className="mt-3 text-sm text-muted-foreground">
-                For the first month, then {LIST_PRICE}/month. Billed monthly and securely through
-                Razorpay. Cancel anytime.
+                Billed monthly and securely through Razorpay. Cancel anytime.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-                <Link to="/auth" onClick={claim} className={btnPrimary}>
-                  {CLAIM}
+                <Link to="/auth" className={btnPrimary}>
+                  Get access now
                   <ArrowRight className="size-4" weight="bold" />
                 </Link>
                 <Link to="/redpill" className={btnLink}>
